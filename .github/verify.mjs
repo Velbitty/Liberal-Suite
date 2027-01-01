@@ -6,8 +6,9 @@ const read=p=>readFileSync(p,'utf8');
 const html=read('index.html'), worker=read('sw.js');
 const files=JSON.parse(worker.match(/^const hashes=(.*);$/m)[1]);
 for(const [p,sha] of Object.entries(files)){
- const data=readFileSync(p||'index.html');
- assert.equal(createHash('sha256').update(data).digest('hex'),sha,p||'index.html');
+ const local=!p||p.endsWith('/')?p+'index.html':p;
+ const data=readFileSync(local);
+ assert.equal(createHash('sha256').update(data).digest('hex'),sha,local);
 }
 new Script(worker);
 new Script(html.slice(html.lastIndexOf('<script>')+8,html.lastIndexOf('</script>')));
@@ -32,3 +33,18 @@ assert(html.includes("const registryEnabled=true && location.origin==='https://m
 assert(!html.includes('assets/yeony'));
 for(const path of ['assets/medical.webp','assets/law.webp'])assert(files[path] && html.includes(path));
 console.log('PASS custom domain, shared registration client, first launch logo and both cover images');
+const intro=read('use/index.html'),refund=read('refund.html');
+for(const path of ['./use/','./refund.html'])assert(html.includes('href="'+path+'"'),'Missing Suite link '+path);
+assert(intro.includes('src="desk.webp"')&&intro.includes('href="../refund.html"'));
+assert.equal(readFileSync('use/desk.webp').toString('ascii',8,12),'WEBP');
+for(const [id,app] of Object.entries(catalog)){
+ assert(intro.includes('id="tab-'+id+'"'),'Missing /use/ tab for '+id);
+ assert(intro.includes('href="'+app.origin+'"'),'Missing /use/ link to '+id);
+ assert(refund.includes(app.repo),'Missing refund policy for '+id);
+}
+assert(refund.includes('href="https://mytyl.app/refund.html"')&&refund.includes('id="due"'));
+for(const page of [intro,refund]){
+ assert(!/Yacktail-dev|Pansamurai-dev|Creative Suite/.test(page));
+ for(const [,code] of page.matchAll(/<script>([\s\S]*?)<\/script>/gi))new Script(code);
+}
+console.log('PASS Suite navigation, app demos, hero image and refund calculator page');
