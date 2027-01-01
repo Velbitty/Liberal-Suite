@@ -16,7 +16,7 @@ async function verify(){
  assert([301,308].includes(redirect.status),'HTTP status '+redirect.status);
  assert.equal(redirect.headers.get('location'),site+link);
  await staticFile('sw.js');
- await Promise.all(['','assets/mytyl.webp','assets/medical.webp','assets/law.webp','yacktail/pro-icon.svg','manifest.webmanifest'].map(staticFile));
+ await Promise.all(['','assets/mytyl.webp','assets/medical.webp','assets/law.webp','yacktail/pro-icon.svg','pansamurai/pro-icon.svg','manifest.webmanifest'].map(staticFile));
  console.log('PASS HTTPS redirect with path and query, live Suite, SW, icon chooser, medical and legal images');
  for(const path of ['/api/guest-number','/api/team-number']){
   const res=await get(site+path);
