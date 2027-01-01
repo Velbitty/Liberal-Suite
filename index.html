@@ -15,7 +15,7 @@
 <link rel="icon" href="./assets/mytyl.webp" type="image/webp" sizes="2048x2048">
 <link rel="apple-touch-icon" href="./assets/icon-180.png?v=5a46d82d">
 <title>Yeony Pro Liberal Suite</title>
-<script>if(['yacktail','pansamurai'].includes(new URLSearchParams(location.search).get('open')))document.documentElement.classList.add('launching');try{if(localStorage.getItem('liberal:theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
+<script>try{if(localStorage.getItem('liberal:theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
 <script>
 try{
  const mode=JSON.parse(localStorage.getItem('liberal:prefs'))?.iconStyle;
@@ -259,12 +259,6 @@ img.app-logo.reference-logo{background:var(--soft);outline-color:#80808022}
  :root{--pad:12px}.topbar{padding-inline:5px}.brand{font-size:1rem}.brand img{width:29px}.list .star-btn{display:none}
  .list .card{padding:12px}.top-right{gap:1px}.sort span{max-width:65px;text-overflow:ellipsis;overflow:hidden}
 }
-.launching .topbar,.launching aside,.launching body>main,.launching .shade{display:none}
-main.launch-screen{display:grid;place-items:center;min-height:100svh;margin:0;padding:18px}
-.launch-screen .card{width:min(100%,410px)}
-.launch-screen .art-dialog{height:auto;aspect-ratio:2.5}
-.launch-screen .actions{justify-content:space-between}
-.route-note{margin:0 0 12px;padding:12px 15px;background:var(--soft);border-radius:12px}
 .panel .option{font-weight:550;color:var(--selected)}
 
 #reader{width:min(1280px,calc(100vw - 64px));max-width:100%;height:min(1040px,calc(100dvh - 54px));max-height:100dvh;overflow:hidden;overscroll-behavior:contain}
@@ -913,7 +907,6 @@ const apps=[
 const pages={all:['모든 앱','grid'],fav:['즐겨찾기','star'],recent:['최근 사용','clock'],medicine:['의료 정보','medicine'],law:['법률 문서','law']};
 const sorts={base:'기본 순서',name:'이름순',recent:'최근 사용순'};
 const byId=id=>apps.find(a=>a.id===id);
-const launchTarget=a=>a.origin;
 const registryEnabled=true && location.origin==='https://mytyl.app';
 const storage={
  get(k,def){try{return JSON.parse(localStorage.getItem('liberal:'+k)??'null')??def}catch{return def}},
@@ -1812,7 +1805,7 @@ const logoPath=(a,style)=>'./'+a.id+'/'+(style==='pro'?'pro-icon.svg':'pwa-icon-
 const appLogo=a=>'<img data-app-logo="'+a.id+'" class="app-logo '+(prefs.iconStyle==='pro'?'pro-logo':'reference-logo')+'" alt="" src="'+logoPath(a,prefs.iconStyle)+'">';
 const starLabel=a=>a.name+(fav.has(a.id)?' 즐겨찾기 해제':' 즐겨찾기 추가');
 const starButton=a=>'<button class="symbol star-btn" data-star="'+a.id+'" title="'+starLabel(a)+'" aria-label="'+starLabel(a)+'" aria-pressed="'+fav.has(a.id)+'">'+icon('star')+'</button>';
-const openLink=(a,other=false)=>'<a href="'+launchTarget(a)+'" rel="noopener noreferrer" target="'+((other?!prefs.newTab:prefs.newTab)?'_blank':'_self')+'" data-launch="'+a.id+'" '+(other?'class="option">'+icon('window')+(prefs.newTab?'현재 창에서 열기':'새 탭에서 열기'):'class="btn primary" aria-label="'+a.name+' 열기">열기')+'</a>';
+const openLink=(a,other=false)=>'<a href="'+a.origin+'" rel="noopener noreferrer" target="'+((other?!prefs.newTab:prefs.newTab)?'_blank':'_self')+'" data-launch="'+a.id+'" '+(other?'class="option">'+icon('window')+(prefs.newTab?'현재 창에서 열기':'새 탭에서 열기'):'class="btn primary" aria-label="'+a.name+' 열기">열기')+'</a>';
 const appInstall=(a,menu=false)=>'<button type="button" class="'+(menu?'option':'btn app-install')+'" data-install-app="'+a.id+'" aria-label="'+a.name+' 개별 앱 설치" title="'+a.name+' 설치">'+icon('install')+'<span>'+(menu?'개별 앱 설치':'설치')+'</span></button>';
 function timeLabel(id){
  const time=historyMap[id];if(!time)return '';
@@ -3361,7 +3354,7 @@ function preparePWA(base,notify,watch=()=>{},suite=false){
 }
 
 async function copy(a,b){
- const url=launchTarget(a);
+ const url=a.origin;
  try{
   await navigator.clipboard.writeText(url);
   if(dlg.open){b.textContent='복사됨';setTimeout(()=>{b.textContent='링크 복사'},1400)}
@@ -3618,13 +3611,9 @@ function openInstallLink(){
  installGuide(byId(route[1]));
  try{history.replaceState(null,'',location.pathname+location.search)}catch{}
 }
-const params=new URLSearchParams(location.search);
-if(byId(params.get('open'))){
- location.replace(launchTarget(byId(params.get('open'))));
-}else{
 $('#install').hidden=standalone();theme(isDark(),false);profile();restorePortrait();nameGuard.watch();setupNav();connection();
 window.addEventListener('pageshow',e=>{if(e.persisted)nameGuard.check()});
-const destination=params.get('view');
+const destination=new URLSearchParams(location.search).get('view');
 if(Object.hasOwn(pages,destination))active=destination;
 render();
 scanUpdates(true);
@@ -3634,7 +3623,6 @@ setInterval(()=>scanUpdates(),5*60*1000);
 if(document.documentElement.classList.contains('choosing-icons'))presentIcons();else openInstallLink();
 window.addEventListener('hashchange',openInstallLink);
 watchSuiteUpdates();
-}
 })();
 
 </script>

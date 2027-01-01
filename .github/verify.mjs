@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync,readdirSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {Script} from 'node:vm';
 const read=p=>readFileSync(p,'utf8');
@@ -16,10 +16,14 @@ const catalog=JSON.parse(read('yeon-release.json'));
 assert.deepEqual(Object.keys(catalog),['yacktail','pansamurai']);
 assert(html.includes('const catalog='+JSON.stringify(catalog)+';'));
 assert(!/Yacktail-dev|Pansamurai-dev|YEONY_SAVE_AND_APPLY/.test(html));
+assert.doesNotMatch(html,/\.get\(['"]open['"]\)|location\.(?:replace|assign)\(|[?]open=|launch-screen|launching/);
 for(const [id,app] of Object.entries(catalog)){
  assert.equal(app.origin,'https://'+id+'.mytyl.app/');
  assert.match(app.release,/^[a-f0-9]{16}$/);
  assert.equal(app.repo.toLowerCase(),id);
+ for(const file of readdirSync(id)){
+  assert.match(file,/^(?:information\.html|pro-icon\.svg|pwa-icon-192\.png|[\w-]+\.txt)$/,id+'/'+file);
+ }
  assert.ok(files[id+'/information.html']);
  assert.ok(files[id+'/pwa-icon-192.png']);
  assert(!app.preview&&!app.development);
