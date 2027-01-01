@@ -90,14 +90,6 @@ h1{display:flex;align-items:center;gap:11px;font-size:1.78rem;letter-spacing:-.0
 .select-view button[aria-pressed=true]{background:var(--paper);color:var(--selected);box-shadow:0 1px 4px #310d091a}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
 .card{position:relative;display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:17px;overflow:hidden;box-shadow:var(--shadow);transition:box-shadow .2s,border-color .2s}
-.card[data-app=yacktail],#dialog:has(.app-versions[data-app=yacktail]){
- --paper:#fff0f6;--ink:#c93340;--sub:#a83841;--muted:#a44552;--line:#ffd7e5;--line-strong:#f4b8ca;--soft:#ffe2ee;--hover:#ffd8e6;
- --accent:#ca3840;--press:#a92737;--selected:#ae2939;--tint:#ffe1e8;color:var(--ink)
-}
-html[data-theme=dark] :is(.card[data-app=yacktail],#dialog:has(.app-versions[data-app=yacktail])){
- --paper:#412430;--ink:#ff9387;--sub:#ffb2a7;--muted:#efaaa7;--line:#663541;--line-strong:#884956;--soft:#512b38;--hover:#693845;
- --selected:#ff9a88;--tint:#573042
-}
 .card:hover{box-shadow:0 5px 20px #5013160b;border-color:var(--line-strong)}
 .art{position:relative;overflow:hidden;display:block;border-radius:0;isolation:isolate;width:100%;height:clamp(125px,min(10.35vw,calc(50vh - 306px)),194px);background:var(--soft)}
 .art:focus-visible{outline-offset:-4px}
