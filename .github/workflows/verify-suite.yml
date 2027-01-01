@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
-  pages: write
+  pages: read
 concurrency:
   group: liberal-suite-publish
   cancel-in-progress: false
@@ -20,18 +20,6 @@ jobs:
           persist-credentials: false
       - name: Check public app routes and Suite integrity
         run: node .github/verify.mjs
-      - name: Switch the existing GitHub Pages source to main
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          endpoint="repos/$GITHUB_REPOSITORY/pages"
-          current=$(gh api "$endpoint")
-          jq '{cname,source,build_type}' <<< "$current"
-          jq -e '.cname == "mytyl.app" and .source.path == "/"' <<< "$current"
-          if jq -e '.source.branch == "gh-pages"' <<< "$current"; then
-            echo '{"source":{"branch":"main","path":"/"}}' | gh api --method PUT "$endpoint" --input -
-          fi
       - name: Verify GitHub Pages source and custom domain
         env:
           GH_TOKEN: ${{ github.token }}
@@ -41,4 +29,5 @@ jobs:
           jq '{cname,source,build_type,https_enforced,certificate:.https_certificate.state}' <<< "$current"
           jq -e '.source.branch == "main" and .source.path == "/" and .cname == "mytyl.app"' <<< "$current"
       - name: Check live HTTPS, static assets and registration routes
+        if: always() && !cancelled()
         run: node .github/check-live.mjs
