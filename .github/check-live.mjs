@@ -3,12 +3,14 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {setTimeout as pause} from 'node:timers/promises';
 const site = 'https://mytyl.app';
+const hero='use/'+readFileSync('use/index.html','utf8').match(/src="(desk\.webp\?v=[a-f0-9]+)"/)[1];
 const get=(url,options={})=>fetch(url,{redirect:'manual',signal:AbortSignal.timeout(12000),...options});
 async function staticFile(file){
  const r=await get(site+'/'+file);
  assert.equal(r.status,200,(file||'/')+' HTTP '+r.status);
  const bytes=Buffer.from(await r.arrayBuffer());
- const local=!file||file.endsWith('/')?file+'index.html':file;
+ const clean=file.split('?')[0],local=!clean||clean.endsWith('/')?clean+'index.html':clean;
+ if(!bytes.equals(readFileSync(local))&&bytes.includes('/cdn-cgi/l/email-protection'))throw Error('Email rewriting on /'+file);
  assert(bytes.equals(readFileSync(local)),'stale response for /'+file);
 }
 async function verify(){
@@ -21,7 +23,7 @@ async function verify(){
  assert([301,302,307,308].includes(entry.status),'/use HTTP '+entry.status);
  assert.equal(new URL(entry.headers.get('location'),entry.url).href,site+'/use/');
  await Promise.all(['','assets/mytyl.webp','assets/medical.webp','assets/law.webp','yacktail/pro-icon.svg','pansamurai/pro-icon.svg','manifest.webmanifest',
-  'use/','use/desk.webp','refund.html'].map(staticFile));
+  'use/','use/index.html','use/desk.webp',hero,'refund.html'].map(staticFile));
  console.log('PASS /use redirect and live bytes of /use/, /use/desk.webp and /refund.html');
  console.log('PASS HTTPS redirect with path and query, live Suite, SW, icon chooser, medical and legal images');
  for(const path of ['/api/guest-number','/api/team-number']){

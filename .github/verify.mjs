@@ -35,7 +35,8 @@ for(const path of ['assets/medical.webp','assets/law.webp'])assert(files[path] &
 console.log('PASS custom domain, shared registration client, first launch logo and both cover images');
 const intro=read('use/index.html'),refund=read('refund.html');
 for(const path of ['./use/','./refund.html'])assert(html.includes('href="'+path+'"'),'Missing Suite link '+path);
-assert(intro.includes('src="desk.webp"')&&intro.includes('href="../refund.html"'));
+const hero=files['use/desk.webp'].slice(0,8);
+assert(intro.includes('src="desk.webp?v='+hero+'"')&&intro.includes('href="../refund.html"'));
 assert.equal(readFileSync('use/desk.webp').toString('ascii',8,12),'WEBP');
 for(const [id,app] of Object.entries(catalog)){
  assert(intro.includes('id="tab-'+id+'"'),'Missing /use/ tab for '+id);
