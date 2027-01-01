@@ -1,4 +1,4 @@
-# Yeony Pro Liberal Suite
+# Mytyl App Liberal Suite
 
 [Liberal Suite](https://mytyl.app/)에서 의료 정보를 살펴보고 법률 문서 초안을 작성할 수 있는 두 앱을 한곳에서 엽니다.
 
