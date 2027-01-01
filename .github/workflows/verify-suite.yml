@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  pages: write
 concurrency:
   group: liberal-suite-publish
   cancel-in-progress: false
@@ -25,4 +26,17 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
+          previous=$(git rev-parse origin/gh-pages)
           git -c 'credential.helper=!gh auth git-credential' push origin HEAD:refs/heads/gh-pages
+          if [[ "$previous" != "$GITHUB_SHA" ]]; then
+            gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
+          fi
+      - name: Check GitHub Pages domain and certificate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/pages" --jq '{cname,source,https_enforced,certificate:.https_certificate.state}'
+      - name: Check live HTTPS, static assets and registration routes
+        if: always() && !cancelled()
+        run: node .github/check-live.mjs

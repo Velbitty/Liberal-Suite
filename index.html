@@ -5,14 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#ffffff">
-<meta name="description" content="약물 정보를 찾아보는 Yacktail과 법률 문서를 작성하는 Pansamurai를 한곳에서 엽니다.">
+<meta name="description" content="증상과 약물에 관한 의료 정보를 찾아보는 Yacktail과 법률 문서를 작성하는 Pansamurai를 한곳에서 엽니다.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Liberal Suite">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="canonical" href="https://mytyl.app/">
 <link rel="manifest" crossorigin="use-credentials" href="./manifest.webmanifest">
-<link rel="icon" href="./assets/icon-192.png?v=073e7a66" type="image/png" sizes="192x192">
-<link rel="icon" href="./assets/yeony-073e7a66.webp" type="image/webp" sizes="1254x1254">
-<link rel="apple-touch-icon" href="./assets/icon-180.png?v=073e7a66">
+<link rel="icon" href="./assets/icon-192.png?v=5a46d82d" type="image/png" sizes="192x192">
+<link rel="icon" href="./assets/mytyl.webp" type="image/webp" sizes="2048x2048">
+<link rel="apple-touch-icon" href="./assets/icon-180.png?v=5a46d82d">
 <title>Yeony Pro Liberal Suite</title>
 <script>if(['yacktail','pansamurai'].includes(new URLSearchParams(location.search).get('open')))document.documentElement.classList.add('launching');try{if(localStorage.getItem('liberal:theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
 <script>
@@ -23,15 +24,15 @@ try{
 </script>
 <style>
 *{box-sizing:border-box}
-:root{color-scheme:light;--paper:#fff;--canvas:#f7f8fa;--ink:#18191e;--sub:#565964;--muted:#70737e;--line:#e5e6eb;--line-strong:#dddfe6;--soft:#f4f5f7;--hover:#f0f1f6;--accent:#5943e8;--press:#462fd0;--tint:#efedff;--selected:#553cda;--shadow:0 2px 4px #1b1e3004;--pop:0 12px 40px #1b1b3920,0 2px 8px #1b1b390a;--sidebar:clamp(210px,16.8vw,254px);--top:70px;--gap:clamp(16px,1.55vw,25px);--pad:clamp(26px,3vw,52px)}
-html[data-theme=dark]{color-scheme:dark;--paper:#212227;--canvas:#16171b;--ink:#f9f9fb;--sub:#c9cbd3;--muted:#a9acba;--line:#35363f;--line-strong:#42434e;--soft:#2a2b32;--hover:#34363f;--accent:#6954ef;--press:#5640df;--tint:#38315d;--selected:#c0b4ff;--shadow:0 3px 6px #0001;--pop:0 16px 48px #0005}
+:root{color-scheme:light;--paper:#fff;--canvas:#fcf8f6;--ink:#291a1b;--sub:#645251;--muted:#786462;--line:#eee2df;--line-strong:#e6d5d1;--soft:#f9f2ef;--hover:#f7e9e5;--accent:#ce2616;--press:#a50f20;--tint:#ffebe4;--selected:#b31c14;--shadow:0 2px 4px #43141004;--pop:0 12px 40px #38111020,0 2px 8px #380f110a;--sidebar:clamp(210px,16.8vw,254px);--top:70px;--gap:clamp(16px,1.55vw,25px);--pad:clamp(26px,3vw,52px)}
+html[data-theme=dark]{color-scheme:dark;--paper:#292020;--canvas:#1b1516;--ink:#fff6f0;--sub:#e6d0cb;--muted:#cbb2ae;--line:#493335;--line-strong:#674244;--soft:#372728;--hover:#462e30;--accent:#d12b17;--press:#b51b1c;--tint:#502824;--selected:#ff9c78;--shadow:0 3px 6px #0001;--pop:0 16px 48px #0005}
 body{margin:0;background:var(--canvas);color:var(--ink);font:400 16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,"Apple SD Gothic Neo","Noto Sans CJK KR","Malgun Gothic",sans-serif;letter-spacing:-.025em;word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
 button,input,select{font:inherit;color:inherit;letter-spacing:inherit}
 a,button{color:inherit;text-decoration:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 button{padding:0;border:0;background:none}
 button,a,.search{transition:background .16s,color .16s,border-color .16s,box-shadow .16s}
-:focus-visible{outline:3px solid #9180ff;outline-offset:3px}
-::selection{color:#342197;background:#e8e4ff}
+:focus-visible{outline:3px solid #ef573b;outline-offset:3px}
+::selection{color:#801022;background:#ffcec0}
 svg{display:block;flex-shrink:0}
 h1,h2,h3,p{margin:0}
 [hidden]{display:none!important}
@@ -53,14 +54,14 @@ h1,h2,h3,p{margin:0}
 .search input{padding:0;min-width:0;flex:1;border:none;outline:0;background:none;color:var(--ink);font-size:.9rem}
 .search input::-webkit-search-cancel-button{display:none}
 .search input::placeholder{color:var(--muted)}
-.search:focus-within{box-shadow:0 0 0 3px #7657ff19;border-color:#978bf5;background:var(--paper)}
+.search:focus-within{box-shadow:0 0 0 3px #e8381e19;border-color:#ef8068;background:var(--paper)}
 .search .ico{width:19px}.search kbd{font-weight:500;line-height:1.5;font-family:inherit;font-size:.75rem;white-space:nowrap;border:1px solid var(--line-strong);padding:1px 6px;border-radius:5px;color:var(--muted)}
 .search .symbol{width:26px;height:26px}
 .top-right{gap:12px;margin-left:auto}
 .top-right .btn{padding:0 14px 0 13px;min-height:34px;font-size:.86rem}
 .top-right .btn .ico{width:17px}
 .divider{height:22px;border-left:1px solid var(--line);margin:0 6px 0 1px}
-.avatar{width:35px;height:35px;border-radius:50%;background:linear-gradient(135deg,#8d78fe 5%,#6349e7 56%,#b846f0);font-size:1rem;color:#fff;font-weight:650;box-shadow:inset 0 0 0 1px #1e153612;text-transform:uppercase}
+.avatar{width:35px;height:35px;border-radius:50%;background:linear-gradient(135deg,#ed481b 5%,#d1171b 56%,#92002b);font-size:1rem;color:#fff;font-weight:650;box-shadow:inset 0 0 0 1px #49181412;text-transform:uppercase}
 .mobile-only,.mobile-search{display:none}
 aside{width:var(--sidebar);position:fixed;inset:calc(var(--top) + env(safe-area-inset-top)) auto 0 0;border-right:1px solid var(--line);background:var(--paper);z-index:22;display:flex;flex-direction:column;overflow-y:auto;padding:26px 15px max(19px,env(safe-area-inset-bottom));gap:24px}
 nav,.nav-group,.side-bottom{display:grid;gap:5px}
@@ -86,19 +87,27 @@ h1{display:flex;align-items:center;gap:11px;font-size:1.78rem;letter-spacing:-.0
 .select-view{background:var(--line);padding:3px;border-radius:10px;gap:2px}
 .select-view .symbol{width:35px;height:29px;border-radius:7px;color:var(--muted)}
 .select-view .ico{width:18px;height:18px}
-.select-view button[aria-pressed=true]{background:var(--paper);color:var(--selected);box-shadow:0 1px 4px #10093219}
+.select-view button[aria-pressed=true]{background:var(--paper);color:var(--selected);box-shadow:0 1px 4px #310d091a}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
 .card{position:relative;display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:17px;overflow:hidden;box-shadow:var(--shadow);transition:box-shadow .2s,border-color .2s}
-.card:hover{box-shadow:0 5px 20px #20213e0b;border-color:var(--line-strong)}
+.card[data-app=yacktail],#dialog:has(.app-versions[data-app=yacktail]){
+ --paper:#fff0f6;--ink:#c93340;--sub:#a83841;--muted:#a44552;--line:#ffd7e5;--line-strong:#f4b8ca;--soft:#ffe2ee;--hover:#ffd8e6;
+ --accent:#ca3840;--press:#a92737;--selected:#ae2939;--tint:#ffe1e8;color:var(--ink)
+}
+html[data-theme=dark] :is(.card[data-app=yacktail],#dialog:has(.app-versions[data-app=yacktail])){
+ --paper:#412430;--ink:#ff9387;--sub:#ffb2a7;--muted:#efaaa7;--line:#663541;--line-strong:#884956;--soft:#512b38;--hover:#693845;
+ --selected:#ff9a88;--tint:#573042
+}
+.card:hover{box-shadow:0 5px 20px #5013160b;border-color:var(--line-strong)}
 .art{position:relative;overflow:hidden;display:block;border-radius:0;isolation:isolate;width:100%;height:clamp(125px,min(10.35vw,calc(50vh - 306px)),194px);background:var(--soft)}
 .art:focus-visible{outline-offset:-4px}
 .artbox{position:absolute;inset:0;display:grid;place-items:center;container-type:size}
-.artbox:before{content:'';position:absolute;width:max(100cqw,200cqh);height:max(100cqh,50cqw);background:url('./assets/gallery.webp') var(--pos) no-repeat;background-size:101% 202%;transition:transform .45s cubic-bezier(.2,.75,.25,1);transform:scale(1.01)}
+.artbox:before{content:'';position:absolute;width:max(100cqw,200cqh);height:max(100cqh,50cqw);background:var(--cover) center/cover no-repeat;transition:transform .45s cubic-bezier(.2,.75,.25,1);transform:scale(1.01)}
 .art:hover .artbox:before{transform:scale(1.045)}
 .inner{display:flex;flex-direction:column;flex:1;min-width:0;padding:18px 20px 19px}
 .app-head{gap:12px;margin-bottom:11px;min-width:0}
 .app-name{min-width:0;gap:12px;text-align:left}
-.app-logo{width:44px;height:44px;border-radius:11px;background:linear-gradient(133deg,var(--tile2),var(--tile));color:var(--letter);display:flex;align-items:center;font:650 1.41rem/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:-.047em;box-shadow:inset 0 0 0 1px #14103915;flex-shrink:0}
+.app-logo{width:44px;height:44px;border-radius:11px;background:linear-gradient(133deg,var(--tile2),var(--tile));color:var(--letter);display:flex;align-items:center;font:650 1.41rem/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:-.047em;box-shadow:inset 0 0 0 1px #36121515;flex-shrink:0}
 .title{font-size:1.2rem;line-height:1.3;font-weight:670;letter-spacing:-.04em;display:block}
 .app-name:hover .title{color:var(--selected)}
 .subtitle{display:block;font-size:.79rem;color:var(--muted);margin-top:2px;line-height:1.35}
@@ -133,8 +142,8 @@ h1{display:flex;align-items:center;gap:11px;font-size:1.78rem;letter-spacing:-.0
 .option .end{margin-left:auto}
 .option.active{color:var(--selected);font-weight:600}
 .danger{color:#d33b52}
-dialog{width:min(445px,calc(100vw - 28px));padding:0;max-height:90dvh;border:0;border-radius:21px;color:var(--ink);background:var(--paper);box-shadow:0 32px 100px #0c0d2929;overflow:auto;overscroll-behavior:contain}
-dialog::backdrop{background:#17142c66;backdrop-filter:blur(4px)}
+dialog{width:min(445px,calc(100vw - 28px));padding:0;max-height:90dvh;border:0;border-radius:21px;color:var(--ink);background:var(--paper);box-shadow:0 32px 100px #370c0c26;overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#30101566;backdrop-filter:blur(4px)}
 body:has(dialog[open]){overflow:hidden}
 .close{position:absolute;z-index:3;right:15px;top:15px;background:var(--soft);border-radius:50%}
 .with-art .close{background:#fff;color:#30323b}
@@ -207,7 +216,7 @@ img.app-logo.reference-logo{border-radius:24%;background:var(--soft);object-fit:
  .topbar{gap:11px;padding-inline:17px}.top-right{gap:6px}
  aside{width:247px;transform:translateX(-104%);visibility:hidden;transition:transform .2s,visibility .2s}
  .drawer aside{visibility:visible;transform:none}
- .drawer .shade{display:block;position:fixed;inset:calc(var(--top) + env(safe-area-inset-top)) 0 0;background:#13142e50;z-index:21}
+ .drawer .shade{display:block;position:fixed;inset:calc(var(--top) + env(safe-area-inset-top)) 0 0;background:#34101650;z-index:21}
  .drawer{overflow:hidden}
  .search{width:29%;left:54%}
  .bar{margin-bottom:19px}
@@ -268,7 +277,7 @@ main.launch-screen{display:grid;place-items:center;min-height:100svh;margin:0;pa
 
 #reader{width:min(1280px,calc(100vw - 64px));max-width:100%;height:min(1040px,calc(100dvh - 54px));max-height:100dvh;overflow:hidden;overscroll-behavior:contain}
 #reader[open]{display:flex;flex-direction:column}
-#reader::backdrop{background:rgb(17 19 32 / .43)}
+#reader::backdrop{background:rgb(34 14 17 / .43)}
 .reader-head{display:flex;align-items:center;padding:10px 16px 10px 20px;gap:11px;border-bottom:1px solid var(--line)}
 .reader-head .app-logo{width:34px;height:34px;border-radius:9px;font-size:1.16rem}
 #reader-title{display:flex;align-items:center;font-size:1.08rem;gap:10px;letter-spacing:-.035em}
@@ -378,7 +387,7 @@ dialog.setup-modal{width:min(500px,calc(100vw - 24px));max-height:94vh;max-heigh
 .icon-art img{position:absolute;height:64%;width:auto;border-radius:23%;box-shadow:0 12px 32px #0003;transition:transform .24s}
 .icon-art:hover img{transform:scale(1.045)}
 .card .inner{position:relative}
-.pwa-update{display:inline-flex;align-self:flex-start;align-items:center;border:0;border-radius:20px;background:#e5e9ff;color:#273991;font-size:12px;font-weight:700;padding:7px 12px;margin-bottom:9px;cursor:pointer}
+.pwa-update{display:inline-flex;align-self:flex-start;align-items:center;border:0;border-radius:20px;background:var(--tint);color:var(--selected);font-size:12px;font-weight:700;padding:7px 12px;margin-bottom:9px;cursor:pointer}
 .pwa-update[hidden]{display:none!important}
 .list .pwa-update{grid-column:1/-1;justify-self:start;margin:0}
 #setup-offline{font-size:13px;font-weight:600;margin:0 0 15px;line-height:1.5}
@@ -395,12 +404,12 @@ dialog.setup-modal{width:min(500px,calc(100vw - 24px));max-height:94vh;max-heigh
 <style>
 html.choosing-icons body>:not(#icon-intro){visibility:hidden}
 #icon-intro{
- --wash:#f8f9ff;--azure:#cdeaff;--violet:#e3d8ff;--peach:#ffdeda;--glass:#ffffffad;--rim:#ffffff;--wire:#8b83d5;
+ --wash:#fffaf6;--apricot:#ffdcc3;--rose:#ffd3d5;--peach:#ffbea1;--glass:#ffffffad;--rim:#ffffff;--wire:#ca5841;
  position:fixed;inset:0;width:100%;max-width:none;height:100%;height:100dvh;max-height:none;border:0;border-radius:0;margin:0;padding:0;box-shadow:none;isolation:isolate;
- background:radial-gradient(ellipse 52% 73% at 10% 48%,var(--azure),transparent 100%),radial-gradient(ellipse 57% 80% at 87% 35%,var(--violet),transparent 100%),radial-gradient(ellipse 57% 56% at 69% 105%,var(--peach),transparent 100%),var(--wash);
+ background:radial-gradient(ellipse 52% 73% at 10% 48%,var(--apricot),transparent 100%),radial-gradient(ellipse 57% 80% at 87% 35%,var(--rose),transparent 100%),radial-gradient(ellipse 57% 56% at 69% 105%,var(--peach),transparent 100%),var(--wash);
 }
-html[data-theme=dark] #icon-intro{--wash:#111320;--azure:#103656;--violet:#302256;--peach:#44273c;--glass:#222338cb;--rim:#ffffff2e;--wire:#b1a9ff}
-#icon-intro::backdrop{background:var(--wash,#f7f8ff);backdrop-filter:none}
+html[data-theme=dark] #icon-intro{--wash:#1d1014;--apricot:#622411;--rose:#590e27;--peach:#71271c;--glass:#35191dcb;--rim:#ffffff2e;--wire:#ff9974}
+#icon-intro::backdrop{background:var(--wash,#fff8f3);backdrop-filter:none}
 #icon-intro[open]{display:grid;grid-template-rows:1fr auto;place-items:center;align-items:safe center}
 #icon-hint{
  margin:0;padding:0 14px calc(clamp(12px,3dvh,28px) + env(safe-area-inset-bottom));
@@ -410,7 +419,7 @@ html[data-theme=dark] #icon-intro{--wash:#111320;--azure:#103656;--violet:#30225
  --tile:clamp(54px,min(9.2vw,12.8dvh),100px);--space:calc(var(--tile)*.22);--gap:calc(var(--tile)*.44);--pad:calc(var(--tile)*.46);
  width:max-content;display:grid;justify-items:center;outline:none;padding:calc(18px + env(safe-area-inset-top)) 0 18px
 }
-.intro-mark{width:calc(var(--tile)*.86);height:auto;filter:drop-shadow(0 9px 14px #6241fb26);animation:intro-arrive .62s both}
+.intro-mark{width:calc(var(--tile)*.86);height:auto;filter:drop-shadow(0 9px 14px #be14222e);animation:intro-arrive .62s both}
 #icon-prompt{margin:calc(var(--tile)*.19) 0 calc(var(--tile)*.1);max-width:92vw;font-size:clamp(1.15rem,calc(var(--tile)*.29),1.8rem);line-height:1.35;font-weight:700;text-align:center;letter-spacing:-.045em;text-wrap:balance}
 .intro-lines{width:calc((100% + var(--gap))/2);height:calc(var(--tile)*.57);overflow:visible;color:var(--wire)}
 .intro-lines path{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-dasharray:1;animation:intro-trace .82s both;opacity:.65}
@@ -419,26 +428,26 @@ html[data-theme=dark] #icon-intro{--wash:#111320;--azure:#103656;--violet:#30225
 .icon-set{
  position:relative;display:grid;justify-items:center;gap:calc(var(--tile)*.36);padding:var(--pad) var(--pad) calc(var(--tile)*.28);
  border-radius:calc(var(--tile)*.43);border:1px solid var(--rim);background:var(--glass);
- box-shadow:0 24px 65px -23px #38346c36,0 4px 12px #31267009,inset 0 1px 0 #fff5;
+ box-shadow:0 24px 65px -23px #8b221532,0 4px 12px #8220220b,inset 0 1px 0 #fff5;
  transition:box-shadow .3s,transform .28s,background .28s;touch-action:manipulation;
 }
 .intro-tiles{display:grid;grid-template-columns:repeat(2,var(--tile));gap:var(--space)}
 .intro-tile{width:var(--tile);aspect-ratio:1;position:relative;display:block;border-radius:24%;perspective:650px;transition:transform .3s}
-.intro-tile img,.intro-tile .cover{display:block;position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;backface-visibility:hidden;box-shadow:0 6px 13px -4px #16143335,0 1px 2px #11112d0e;outline:1px solid #1716370c;outline-offset:-1px}
+.intro-tile img,.intro-tile .cover{display:block;position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;backface-visibility:hidden;box-shadow:0 6px 13px -4px #57101530,0 1px 2px #5210130e;outline:1px solid #5f1a110d;outline-offset:-1px}
 .intro-tile img{animation:intro-turn .76s calc(.55s + var(--i)*.09s) cubic-bezier(.26,.78,.3,1) both}
-.intro-tile .cover{transform:rotateY(-180deg);background:url('./assets/gallery.webp') var(--pos) no-repeat;background-size:202% 202%;animation:intro-cover .76s calc(.55s + var(--i)*.09s) cubic-bezier(.26,.78,.3,1) both}
+.intro-tile .cover{transform:rotateY(-180deg);background:var(--cover) center/cover no-repeat;animation:intro-cover .76s calc(.55s + var(--i)*.09s) cubic-bezier(.26,.78,.3,1) both}
 #icon-intro:not(.ready) .intro-tile>*{animation-play-state:paused}
 .icon-set .pick{
  display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-width:12.5em;min-height:clamp(36px,calc(var(--tile)*.49),50px);padding:.42em .8em;border-radius:999px;font-size:clamp(.875rem,calc(var(--tile)*.18),1.1rem);font-weight:650;line-height:1.35;
- color:var(--selected);background:var(--paper);box-shadow:0 3px 13px #3936751a,0 0 0 1px #7966d324;transition:background .25s,color .25s,transform .25s;
+ color:var(--selected);background:var(--paper);box-shadow:0 3px 13px #8b210f1a,0 0 0 1px #ab261b24;transition:background .25s,color .25s,transform .25s;
 }
 .pick svg{height:1.18em;width:1.18em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .pick .ok-path,.icon-set.chosen .go-path{display:none}
 .icon-set.chosen .ok-path{display:block}
-.icon-set:is(:focus-visible,.chosen){box-shadow:0 0 0 3px var(--accent),0 22px 58px -16px #5644b84d;outline:none}
+.icon-set:is(:focus-visible,.chosen){box-shadow:0 0 0 3px var(--accent),0 22px 58px -16px #b82e1a4a;outline:none}
 .icon-set:is(:focus-visible,.chosen) .pick{background:var(--accent);color:#fff}
 @media(hover:hover){
- .icon-set:hover{box-shadow:0 0 0 2px #8271ed90,0 30px 65px -21px #4937935c;transform:translateY(-5px)}
+ .icon-set:hover{box-shadow:0 0 0 2px #ec41238c,0 30px 65px -21px #a42c1850;transform:translateY(-5px)}
  .icon-set:hover .pick{background:var(--accent);color:white;transform:scale(1.07)}
  .icon-set:hover .intro-tile{transform:scale(1.035)}
 }
@@ -506,7 +515,7 @@ html[data-theme=dark] #icon-intro{--wash:#111320;--azure:#103656;--violet:#30225
 .topbar .brand>img{display:block;flex:none;aspect-ratio:1;object-fit:contain}
 .topbar .brand:focus-visible{outline:none}
 .topbar .brand:focus-visible>img{outline:2px solid var(--selected);outline-offset:-1px}
-.setup-head>img[src="./yeony.svg"]{height:auto;aspect-ratio:1}
+.setup-head>img[src="./assets/mytyl.webp"]{height:auto;aspect-ratio:1}
 /* The avatar and the editor show the same inscribed circle. */
 .avatar:has(img){background:transparent;box-shadow:none}
 .avatar img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;pointer-events:none}
@@ -639,7 +648,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #portrait-remove{color:var(--sub);font-weight:500}
 #portrait-status:not(:empty){font-size:.82rem;color:var(--sub);margin:-7px 0 12px}
 #portrait-editor{width:min(468px,calc(100vw - 24px));max-height:calc(100dvh - 24px)}
-#portrait-editor::backdrop{background:#16152573;backdrop-filter:blur(6px)}
+#portrait-editor::backdrop{background:#30101573;backdrop-filter:blur(6px)}
 #portrait-editor .panel{padding:23px 26px 22px}
 #portrait-editor h2{margin-bottom:3px}
 #portrait-editor .crop-note{font-size:.875rem;line-height:1.55;margin-bottom:17px}
@@ -649,14 +658,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #crop-canvas{outline:none;touch-action:none;cursor:grab}
 #crop-canvas:active{cursor:grabbing}
 .crop-guides,.crop-frame::after{pointer-events:none}
-.crop-guides{filter:drop-shadow(0 1px 1px #111322a8)}
-.crop-frame::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 2px #fff, inset 0 0 0 3px #11132255,0 0 0 500px #1013227d}
-.crop-frame:has(#crop-choose:not([hidden])){background:linear-gradient(140deg,#42567b,#544784 58%,#333452)}
+.crop-guides{filter:drop-shadow(0 1px 1px #201014a8)}
+.crop-frame::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 2px #fff, inset 0 0 0 3px #21101555,0 0 0 500px #2010147d}
+.crop-frame:has(#crop-choose:not([hidden])){background:linear-gradient(140deg,#bd3515,#932127 58%,#4d1120)}
 #crop-choose{display:grid;place-items:center;outline:none}
-#crop-choose span{background:#fff;color:#4430bb;box-shadow:0 4px 18px #1e123f33;min-height:44px}
-#crop-progress{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:max-content;max-width:85%;z-index:1;background:#25203df2;color:white;padding:9px 15px;font-size:.85rem;border-radius:20px;text-align:center}
+#crop-choose span{background:#fff;color:#ac1a15;box-shadow:0 4px 18px #3f121433;min-height:44px}
+#crop-progress{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:max-content;max-width:85%;z-index:1;background:#391b20f2;color:white;padding:9px 15px;font-size:.85rem;border-radius:20px;text-align:center}
 #portrait-editor[aria-busy=true] #crop-choose{visibility:hidden}
-#crop-choose:hover span{background:#f3f1ff}
+#crop-choose:hover span{background:#ffefea}
 #crop-tools{display:flex;align-items:center;gap:8px;margin:11px auto 0}
 #crop-tools .symbol{width:34px;height:36px;font-size:1.23rem}
 #crop-zoom{margin:0;min-width:0;width:0;flex:1;height:34px;cursor:pointer;accent-color:var(--accent)}
@@ -722,7 +731,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #dialog:has(.suite-help){width:min(620px,calc(100vw - 28px))}
 #dialog:has(.suite-help) .panel{padding:24px 28px 20px}
 .suite-help .help-guide{display:grid;grid-template-columns:minmax(0,1fr) 110px;align-items:center;gap:20px;padding:22px 26px 22px 22px;background:linear-gradient(115deg,var(--tint),var(--soft));border-radius:17px;margin-bottom:12px;overflow:hidden}
-.help-guide>img{display:block;width:100%;height:auto;transform:rotate(6deg);box-shadow:0 6px 18px #20134c29;border-radius:2px}
+.help-guide>img{display:block;width:100%;height:auto;transform:rotate(6deg);box-shadow:0 6px 18px #50131529;border-radius:2px}
 .help-guide strong{font-size:1.18rem;letter-spacing:-.045em}
 .help-guide p{margin:6px 0 15px}
 .help-links,.help-save,.help-jump,.help-name{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
@@ -772,7 +781,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <body>
 <header class="topbar">
 <button id="drawer" class="symbol menu-btn mobile-only" data-icon="menu" aria-label="메뉴" aria-expanded="false" aria-controls="sidebar"></button>
-<a class="brand" href="./" aria-label="Yeony Pro Liberal Suite 홈"><img src="./assets/yeony-073e7a66.webp" width="42" height="42" alt=""><span style="letter-spacing:-.035em"><span class="short-name">Liberal Suite</span><span class="full-name">Yeony Pro</span><span class="suffix" style="font-size:.88em;letter-spacing:.014em;margin-left:.36em">Liberal Suite</span></span></a>
+<a class="brand" href="./" aria-label="Yeony Pro Liberal Suite 홈"><img src="./assets/mytyl.webp" width="42" height="42" alt=""><span style="letter-spacing:-.035em"><span class="short-name">Liberal Suite</span><span class="full-name">Yeony Pro</span><span class="suffix" style="font-size:.88em;letter-spacing:.014em;margin-left:.36em">Liberal Suite</span></span></a>
 <form class="search" role="search">
 <span data-icon="search"></span>
 <input aria-label="앱 및 기능 검색" placeholder="앱 및 기능 검색" type="search" id="query" autocomplete="off" spellcheck="false">
@@ -801,7 +810,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </aside>
 <main><div class="workspace">
 <section class="banner" id="suite-release" aria-label="Liberal Suite 업데이트" hidden>
- <img src="./assets/yeony-073e7a66.webp" width="36" height="36" alt="">
+ <img src="./assets/mytyl.webp" width="36" height="36" alt="">
  <strong id="suite-release-message" role="status"></strong>
  <button type="button" class="btn primary" id="suite-apply" aria-label="스위트 업데이트">업데이트</button>
 </section>
@@ -865,7 +874,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 const $=s=>document.querySelector(s);
 const $$=s=>[...document.querySelectorAll(s)];
 const symbols={
- medicine:'<path d="M4 20a5 5 0 0 1 0-7L13 4a5 5 0 1 1 7 7l-9 9a5 5 0 0 1-7 0ZM8.5 8.5l7 7"/>',
+ medicine:'<path d="M2 12h5l3-8 4 16 3-8h5"/>',
  law:'<path d="M12 3v17M6 21h12M3 7l9-2 9 2M5 7l-4 8h8L5 7m14 0-4 8h8l-4-8M1 15q4 5 8 0m6 0q4 5 8 0"/>',
  grid:'<rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/>',
  list:'<path d="M8 5h13M8 12h13M8 19h13M3 5h.8M3 12h.8M3 19h.8"/>',
@@ -895,11 +904,11 @@ const icon=name=>'<svg class="ico" aria-hidden="true" viewBox="0 0 24 24">'+symb
 $$('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));
 const catalog={"yacktail":{"repo":"Yacktail","origin":"https://yacktail.mytyl.app/","version":"0.1.15","release":"371154ebd51a8cec","commit":"8f6969d6d6eac0ddd8f3b344bc7f598fc9187d1d"},"pansamurai":{"repo":"Pansamurai","origin":"https://pansamurai.mytyl.app/","version":"0.1.10","release":"7dc3245d55ab1ffc","commit":"7b521111261a0e8155009e0bf862f7cda8922e86"}};
 const apps=[
- {id:'yacktail',mark:'Yt',colors:['#063938','#08605c','#8ff4d8'],category:'medicine',pos:'50% 0%',
-  desc:'약 이름이나 증상으로 약의 작용과 부작용, 함께 복용할 때 주의할 점을 찾아봅니다.',
-  tags:'약테일 약물 의약품 성분 병용 복약 부작용 상호작용',
+ {id:'yacktail',mark:'Yt',colors:['#ffc6da','#ffe0ed','#ca3840'],category:'medicine',cover:'./assets/medical.webp',
+  desc:'증상과 복용 기록을 바탕으로 약의 작용과 부작용, 함께 복용할 때 주의할 점을 살펴봅니다.',
+  tags:'약테일 의료 정보 증상 건강 약물 의약품 성분 병용 복약 부작용 상호작용',
   info:'약 이름이나 증상을 입력하면 관련 성분과 작용, 이상 반응을 찾아볼 수 있습니다. 환자와 보호자, 의료인을 위한 설명을 제공합니다. 교육과 참고를 위한 앱으로 개인별 복약 지도는 제공하지 않습니다.'},
- {id:'pansamurai',mark:'Ps',colors:['#142f48','#214d71','#ffe4a5'],category:'law',pos:'50% 100%',
+ {id:'pansamurai',mark:'Ps',colors:['#142f48','#214d71','#ffe4a5'],category:'law',cover:'./assets/law.webp',
   desc:'사건의 쟁점을 정리하고 고소장, 내용증명 등 14종의 법률 문서 초안을 작성합니다.',
   tags:'판사무라이 법률 법무 분쟁 소송 민사 형사 진정서 지급명령 고소 고발 PDF DOCX',
   info:'사건을 글로 적어 쟁점을 살펴보고, 작성한 내용을 문서 초안에 이어서 사용할 수 있습니다. 완성한 초안은 PDF나 DOCX로 저장하세요. 제출 전에는 사실관계와 조문을 직접 확인해 주세요.'}
@@ -907,11 +916,11 @@ const apps=[
  const entry=catalog[a.id];
  return {...a,...entry,name:entry.repo,url:entry.preview||entry.origin,updateURL:new URL('update.html',entry.origin).href};
 });
-const pages={all:['모든 앱','grid'],fav:['즐겨찾기','star'],recent:['최근 사용','clock'],medicine:['약물 정보','medicine'],law:['법률 문서','law']};
+const pages={all:['모든 앱','grid'],fav:['즐겨찾기','star'],recent:['최근 사용','clock'],medicine:['의료 정보','medicine'],law:['법률 문서','law']};
 const sorts={base:'기본 순서',name:'이름순',recent:'최근 사용순'};
 const byId=id=>apps.find(a=>a.id===id);
 const launchTarget=a=>a.url;
-const registryEnabled=false;
+const registryEnabled=true && location.origin==='https://mytyl.app';
 const storage={
  get(k,def){try{return JSON.parse(localStorage.getItem('liberal:'+k)??'null')??def}catch{return def}},
  set(k,v){try{localStorage.setItem('liberal:'+k,JSON.stringify(v));return true}catch{return false}}
@@ -1770,7 +1779,7 @@ const isDark=()=>document.documentElement.dataset.theme==='dark';
 const iconLabel=(button,name,svg)=>{button.innerHTML=icon(svg);button.title=name;button.setAttribute('aria-label',name)};
 function theme(dark,save=true){
  document.documentElement.dataset.theme=dark?'dark':'light';
- $('meta[name=theme-color]').content=dark?'#212227':'#ffffff';
+ $('meta[name=theme-color]').content=dark?'#292020':'#ffffff';
  iconLabel($('#theme-btn'),dark?'라이트 모드':'다크 모드',dark?'sun':'moon');
  if(save)try{localStorage.setItem('liberal:theme',dark?'dark':'light')}catch{}
 }
@@ -1803,7 +1812,7 @@ function setupNav(){
 }
 function cardArt(a,modal=false){
  const tag=modal?'div':'button';
- return '<'+tag+' class="art'+(modal?' art-dialog':'')+'" '+(modal?'aria-hidden="true"':'data-detail="'+a.id+'" aria-label="'+a.name+' 자세히 보기"')+'><span class="artbox" style="--pos:'+a.pos+'"></span></'+tag+'>'
+ return '<'+tag+' class="art'+(modal?' art-dialog':'')+'" '+(modal?'aria-hidden="true"':'data-detail="'+a.id+'" aria-label="'+a.name+' 자세히 보기"')+'><span class="artbox" style="--cover:url('+a.cover+')"></span></'+tag+'>'
 }
 const logoPath=(a,style)=>'./'+a.id+'/'+(style==='pro'?'pro-icon.svg':'pwa-icon-192.png');
 const appLogo=a=>prefs.iconStyle!=='pro'?'<img data-app-logo="'+a.id+'" class="app-logo reference-logo" alt="" src="'+logoPath(a,'reference')+'">':'<span data-app-logo="'+a.id+'" class="app-logo" aria-hidden="true" style="--tile:'+a.colors[0]+';--tile2:'+a.colors[1]+';--letter:'+a.colors[2]+'">'+a.mark+'</span>';
@@ -1818,7 +1827,7 @@ function timeLabel(id){
 }
 function card(a){
  const showTime=active==='recent'&&historyMap[a.id];
- return '<article class="card" aria-label="'+a.name+'">'+cardArt(a)+'<div class="inner"><a class="pwa-update" target="_blank" rel="noopener noreferrer" href="'+a.updateURL+'" data-update-app="'+a.id+'" '+(updateLabel(a)?'':'hidden')+'>'+updateLabel(a)+'</a><div class="app-head"><button class="app-name" data-detail="'+a.id+'">'+appLogo(a)+'<span><span class="title">'+a.name+'</span><span class="subtitle">'+(showTime?timeLabel(a.id):pages[a.category][0])+'</span></span></button>'+starButton(a)+'</div><p class="desc">'+a.desc+'</p><div class="actions">'+openLink(a)+appInstall(a)+'<button class="symbol more" aria-label="'+a.name+' 더보기" title="더보기" aria-expanded="false" data-more="'+a.id+'">'+icon('more')+'</button></div></div></article>'
+ return '<article class="card" data-app="'+a.id+'" aria-label="'+a.name+'">'+cardArt(a)+'<div class="inner"><a class="pwa-update" target="_blank" rel="noopener noreferrer" href="'+a.updateURL+'" data-update-app="'+a.id+'" '+(updateLabel(a)?'':'hidden')+'>'+updateLabel(a)+'</a><div class="app-head"><button class="app-name" data-detail="'+a.id+'">'+appLogo(a)+'<span><span class="title">'+a.name+'</span><span class="subtitle">'+(showTime?timeLabel(a.id):pages[a.category][0])+'</span></span></button>'+starButton(a)+'</div><p class="desc">'+a.desc+'</p><div class="actions">'+openLink(a)+appInstall(a)+'<button class="symbol more" aria-label="'+a.name+' 더보기" title="더보기" aria-expanded="false" data-more="'+a.id+'">'+icon('more')+'</button></div></div></article>'
 }
 const normalize=s=>s.toLowerCase().replace(/[\s._-]/g,'');
 function visible(){
@@ -3015,7 +3024,7 @@ function help(){
 }
 // Only the Suite uses this registration. Apps own their installation pages.
 const suiteLabel='Liberal Suite';
-const setupHome=location.protocol==='file:'?'https://velbitty.github.io/Liberal-Suite/':new URL('./',location.href).href;
+const setupHome=location.protocol==='file:'?'https://mytyl.app/':new URL('./',location.href).href;
 const deviceNames={iphone:'iPhone',ipad:'iPad',android:'Android',mac:'Mac',pc:'Windows · PC'};
 const browsers={iphone:['Safari'],ipad:['Safari'],android:['Chrome'],mac:['Safari','Chrome','Edge'],pc:['Chrome','Edge']};
 function detectClient(ua,platform,touch){
@@ -3127,7 +3136,7 @@ function installGuide(a=null){
  installTarget=setupTarget(a);
  const t=installTarget;
  chosenDevice=client.device;chosenBrowser=client.browser;
- const mark=a?appLogo(a):'<img src="./yeony.svg" alt="" width="42" height="40">';
+ const mark=a?appLogo(a):'<img src="./assets/mytyl.webp" alt="" width="42" height="40">';
  const which=a?'<b>'+escape(t.name)+'</b> 공식 사이트에서 앱을 설치하거나 업데이트합니다.':'<b>Liberal Suite</b>를 설치합니다. 개별 앱은 각 카드의 <b>설치</b>를 눌러 따로 추가할 수 있습니다.';
  const opts=Object.entries(deviceNames).map(([d,n])=>'<option value="'+d+'"'+(chosenDevice===d?' selected':'')+'>'+n+'</option>').join('');
  modal('<div class="setup-head">'+mark+'<div><div class="setup-kicker">PWA 설치 방법</div><h2 id="dialog-title">'+escape(t.name)+' 설치</h2></div></div>'+
@@ -3584,9 +3593,9 @@ function finishChoice(mode,save){
  else setTimeout(enter,350);
 }
 function presentIcons(){
- const art=(a,mode,i)=>'<span class="intro-tile" style="--i:'+i+';--pos:'+a.pos+'"><span class="cover"></span><img src="'+logoPath(a,mode)+'" alt="" draggable="false"></span>';
+ const art=(a,mode,i)=>'<span class="intro-tile" style="--i:'+i+';--cover:url('+a.cover+')"><span class="cover"></span><img src="'+logoPath(a,mode)+'" alt="" draggable="false"></span>';
  const panel=(mode,name,description)=>'<button type="button" class="icon-set" data-mode="'+mode+'" aria-label="'+name+' 선택, '+description+'"><span class="intro-tiles" aria-hidden="true">'+apps.map((a,i)=>art(a,mode,i)).join('')+'</span><span class="pick">'+name+'<svg aria-hidden="true" viewBox="0 0 24 24"><path class="go-path" d="M4 12H20M13 5L20 12L13 19"/><path class="ok-path" d="M4 12L10 18L20 6"/></svg></span></button>';
- firstChoice.innerHTML='<div class="icon-stage" tabindex="-1" autofocus><img class="intro-mark" src="./yeony.svg" alt="">'+
+ firstChoice.innerHTML='<div class="icon-stage" tabindex="-1" autofocus><img class="intro-mark" src="./assets/mytyl.webp" alt="">'+
   '<h2 id="icon-prompt">아이콘 세트를 선택해 주세요</h2>'+
   '<svg aria-hidden="true" class="intro-lines" viewBox="0 0 400 70" preserveAspectRatio="none"><path pathLength="1" d="M200 6V12Q200 35 170 35H27Q0 35 0 63"/><path pathLength="1" d="M200 6V12Q200 35 230 35H373Q400 35 400 63"/><circle cx="0" cy="64" r="3"/><circle cx="400" cy="64" r="3"/></svg>'+
   '<div class="intro-options">'+panel('reference','레퍼런스 아이콘 세트','그림으로 앱 구분')+panel('pro','프로 아이콘 세트','영문 두 글자로 앱 구분')+'</div></div>'+
@@ -3603,9 +3612,8 @@ function presentIcons(){
  });
  firstChoice.showModal();
  const display=()=>firstChoice.classList.add('ready');
- const preview=new Image();
- preview.src='./assets/gallery.webp';
- const tiles=[preview,...firstChoice.querySelectorAll('img')];
+ const previews=apps.map(a=>{const img=new Image();img.src=a.cover;return img});
+ const tiles=[...previews,...firstChoice.querySelectorAll('img')];
  Promise.race([Promise.allSettled(tiles.map(img=>img.decode?img.decode():null)),new Promise(done=>setTimeout(done,1600))]).then(display);
 }
 

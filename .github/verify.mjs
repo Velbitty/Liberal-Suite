@@ -25,3 +25,10 @@ for(const [id,app] of Object.entries(catalog)){
 }
 assert.equal(JSON.parse(read('manifest.webmanifest')).scope,'./');
 console.log('Verified both public routes and', Object.keys(files).length,'offline assets');
+assert.equal(read('CNAME').trim(),'mytyl.app');
+assert.equal(files['assets/mytyl.webp'],'5a46d82dc33b23b949734da31adf4d443ab590caea2e9b1fef774cf05331b0c1');
+assert(html.includes('class="intro-mark" src="./assets/mytyl.webp"'));
+assert(html.includes("const registryEnabled=true && location.origin==='https://mytyl.app'"));
+assert(!html.includes('assets/yeony'));
+for(const path of ['assets/medical.webp','assets/law.webp'])assert(files[path] && html.includes(path));
+console.log('PASS custom domain, shared registration client, first launch logo and both cover images');
