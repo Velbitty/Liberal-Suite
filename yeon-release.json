@@ -1,0 +1,16 @@
+{
+  "yacktail": {
+    "repo": "Yacktail",
+    "origin": "https://yacktail.mytyl.app/",
+    "version": "0.1.15",
+    "release": "371154ebd51a8cec",
+    "commit": "8f6969d6d6eac0ddd8f3b344bc7f598fc9187d1d"
+  },
+  "pansamurai": {
+    "repo": "Pansamurai",
+    "origin": "https://pansamurai.mytyl.app/",
+    "version": "0.1.10",
+    "release": "7dc3245d55ab1ffc",
+    "commit": "7b521111261a0e8155009e0bf862f7cda8922e86"
+  }
+}

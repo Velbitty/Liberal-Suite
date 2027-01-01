@@ -1,0 +1,47 @@
+{
+  "name": "Yeony Pro Liberal Suite",
+  "short_name": "Liberal Suite",
+  "description": "약물 정보 검색과 법률 문서 작성을 위한 두 앱을 한곳에서 엽니다.",
+  "lang": "ko",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f8fa",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/yeony-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "categories": [
+    "productivity",
+    "education",
+    "utilities"
+  ],
+  "shortcuts": [
+    {
+      "name": "즐겨찾기",
+      "url": "./?view=fav"
+    },
+    {
+      "name": "최근 사용",
+      "url": "./?view=recent"
+    }
+  ]
+}

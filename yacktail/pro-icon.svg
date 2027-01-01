@@ -1,0 +1,5 @@
+<svg viewBox="0 0 192 192" xmlns="http://www.w3.org/2000/svg">
+ <defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#08605c"/><stop offset="1" stop-color="#063938"/></linearGradient></defs>
+ <rect width="192" height="192" rx="45" fill="url(#g)"/>
+ <text x="96" y="131" fill="#8ff4d8" font-family="system-ui,sans-serif" font-size="96" font-weight="650" letter-spacing="-4" text-anchor="middle">Yt</text>
+</svg>
