@@ -908,12 +908,12 @@ const apps=[
   info:'사건을 글로 적어 쟁점을 살펴보고, 작성한 내용을 문서 초안에 이어서 사용할 수 있습니다. 완성한 초안은 PDF나 DOCX로 저장하세요. 제출 전에는 사실관계와 조문을 직접 확인해 주세요.'}
 ].map(a=>{
  const entry=catalog[a.id];
- return {...a,...entry,name:entry.repo,url:entry.preview||entry.origin,updateURL:new URL('update.html',entry.origin).href};
+ return {...a,...entry,name:entry.repo,updateURL:new URL('update.html',entry.origin).href};
 });
 const pages={all:['모든 앱','grid'],fav:['즐겨찾기','star'],recent:['최근 사용','clock'],medicine:['의료 정보','medicine'],law:['법률 문서','law']};
 const sorts={base:'기본 순서',name:'이름순',recent:'최근 사용순'};
 const byId=id=>apps.find(a=>a.id===id);
-const launchTarget=a=>a.url;
+const launchTarget=a=>a.origin;
 const registryEnabled=true && location.origin==='https://mytyl.app';
 const storage={
  get(k,def){try{return JSON.parse(localStorage.getItem('liberal:'+k)??'null')??def}catch{return def}},
@@ -3361,7 +3361,7 @@ function preparePWA(base,notify,watch=()=>{},suite=false){
 }
 
 async function copy(a,b){
- const url=new URL(launchTarget(a),setupHome).href;
+ const url=launchTarget(a);
  try{
   await navigator.clipboard.writeText(url);
   if(dlg.open){b.textContent='복사됨';setTimeout(()=>{b.textContent='링크 복사'},1400)}

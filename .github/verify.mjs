@@ -40,7 +40,12 @@ assert(intro.includes('src="desk.webp?v='+hero+'"')&&intro.includes('href="../re
 assert.equal(readFileSync('use/desk.webp').toString('ascii',8,12),'WEBP');
 for(const [id,app] of Object.entries(catalog)){
  assert(intro.includes('id="tab-'+id+'"'),'Missing /use/ tab for '+id);
- assert(intro.includes('href="'+app.origin+'"'),'Missing /use/ link to '+id);
+ const panel=intro.match(new RegExp('<article\\b[^>]* id="'+id+'"[^>]*>([\\s\\S]*?)</article>'))?.[1];
+ assert(panel,'Missing /use/ panel for '+id);
+ for(const cls of ['nameLink','inline']){
+  const link=panel.match(new RegExp('<a class="'+cls+'" href="([^"]+)"'));
+  assert.equal(link?.[1],app.origin,'Wrong /use/ '+cls+' destination for '+id);
+ }
  assert(refund.includes(app.repo),'Missing refund policy for '+id);
 }
 assert(refund.includes('href="https://mytyl.app/refund.html"')&&refund.includes('id="due"'));
